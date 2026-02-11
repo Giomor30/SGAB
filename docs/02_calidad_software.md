@@ -1,36 +1,36 @@
 # 02 – Calidad del Software
 
-En SGAB la calidad no se reduce a “que funcione”; debe garantizarse que el sistema sea seguro, fácil de usar y confiable. A continuación se definen tres atributos de calidad prioritarios, por qué importan en este proyecto y qué ocurre si no se cumplen.
+Para mí la calidad en SGAB no es solo “que corra”; tiene que ser seguro, fácil de usar y confiable. Acá van los tres atributos que considero más importantes, por qué los elegí y qué pasa si no se cumplen.
 
 ---
 
 ## 1. Seguridad
 
-**Qué significa aquí:** Que solo los usuarios autorizados accedan a la información que les corresponde. Un alumno no debe ver calificaciones de otros ni modificar las propias; un docente solo debe editar las materias que imparte; el administrador puede gestionar todo, pero las acciones deben quedar registradas.
+**Qué entiendo por seguridad acá:** Que cada quien vea solo lo que le toca. Un alumno no puede ver las calificaciones de otros ni cambiar las suyas; un docente solo edita sus materias; el admin puede gestionar todo pero que quede registro de lo que hace.
 
-**Justificación:** SGAB maneja datos personales y académicos sensibles. Una fuga o modificación indebida de calificaciones afecta la integridad académica y puede tener consecuencias legales (protección de datos). La seguridad es condición necesaria para que la institución confíe en el sistema.
+**Por qué lo puse:** SGAB maneja datos personales y calificaciones. Si se filtra algo o alguien modifica notas que no debe, se pierde la confianza y además puede haber temas legales de protección de datos. Sin seguridad la institución no va a querer usar el sistema.
 
-**Consecuencias de no cumplirla:** Acceso no autorizado a calificaciones o datos de alumnos, suplantación de identidad (por ejemplo, un alumno modificando sus notas), pérdida de confianza de la institución y posibles sanciones por incumplimiento de normativa de privacidad.
+**Si no se cumple:** Podría haber acceso a datos ajenos, que un alumno intente cambiar sus notas, que se pierda la confianza en el sistema y hasta sanciones si no se cuida la privacidad.
 
 ---
 
 ## 2. Usabilidad
 
-**Qué significa aquí:** Que administradores, docentes y alumnos puedan cumplir sus tareas sin necesidad de capacitación extensa. Las pantallas deben ser claras, las acciones frecuentes accesibles en pocos clics y los mensajes de error comprensibles.
+**Qué entiendo por usabilidad acá:** Que admin, docentes y alumnos puedan hacer su trabajo sin tener que hacer un curso primero. Pantallas claras, lo que más usan a mano en pocos clics y mensajes de error que se entiendan.
 
-**Justificación:** Los usuarios son personas con poco tiempo y, en muchos casos, sin perfil técnico. Si el sistema es confuso o lento, se generarán errores (por ejemplo, cargar calificaciones en la materia equivocada), rechazo al uso y vuelta a procesos manuales, anulando el beneficio del sistema.
+**Por qué lo puse:** La mayoría no es técnico y tiene poco tiempo. Si el sistema es confuso o lento, van a equivocarse (por ejemplo cargar notas en la materia que no es), se van a frustrar y van a seguir usando Excel o lo de siempre. Se pierde el sentido de tener el sistema.
 
-**Consecuencias de no cumplirla:** Aumento de errores al ingresar datos, quejas constantes, necesidad de soporte adicional y riesgo de que el sistema quede en desuso o se use a medias, manteniendo duplicidad con hojas de cálculo u otros medios.
+**Si no se cumple:** Más errores al cargar datos, quejas, tener que estar dando soporte todo el tiempo y que al final no lo usen o lo usen a medias, siguiendo con hojas aparte.
 
 ---
 
 ## 3. Confiabilidad
 
-**Qué significa aquí:** Que el sistema esté disponible cuando se necesite y que los datos almacenados sean correctos y consistentes. No se pierden calificaciones al guardar, no aparecen pantallas en blanco sin explicación y, en caso de fallo, se puede recuperar un estado coherente.
+**Qué entiendo por confiabilidad acá:** Que cuando lo necesiten esté disponible y que lo que se guarda no se pierda ni se corrompa. Que al guardar calificaciones no desaparezcan, que no salgan pantallas en blanco sin decir nada y que si algo falla se pueda recuperar.
 
-**Justificación:** Las calificaciones son la base de actas, certificados y decisiones académicas. Si el sistema falla en momentos críticos (cierre de periodos, entrega de boletas) o si se corrompen datos, el daño operativo y de credibilidad es alto.
+**Por qué lo puse:** Las calificaciones son la base de actas, boletas y decisiones. Si el sistema se cae justo cuando cierran el periodo o se pierden datos, el problema es grave y la gente deja de confiar.
 
-**Consecuencias de no cumplirla:** Pérdida o corrupción de calificaciones, indisponibilidad en plazos de cierre de evaluaciones, necesidad de trabajo correctivo manual y desconfianza en el sistema, lo que obliga a mantener respaldos paralelos en otros formatos.
+**Si no se cumple:** Se pueden perder o dañar calificaciones, que no entren cuando más lo necesitan, tener que corregir todo a mano y que dejen de confiar y sigan guardando todo en otro lado por las dudas.
 
 ---
 
@@ -39,7 +39,7 @@ En SGAB la calidad no se reduce a “que funcione”; debe garantizarse que el s
 | Atributo      | Prioridad en SGAB | Riesgo si no se cumple        |
 |---------------|-------------------|-------------------------------|
 | Seguridad     | Alta              | Fuga de datos, fraude académico |
-| Usabilidad    | Alta              | Errores de uso, abandono del sistema |
-| Confiabilidad | Alta              | Pérdida de datos, indisponibilidad |
+| Usabilidad    | Alta              | Errores de uso, que no lo usen |
+| Confiabilidad | Alta              | Pérdida de datos, que no esté disponible |
 
-Estos tres atributos deben tenerse en cuenta desde el diseño y la estimación del proyecto, no como añadidos al final. En las siguientes fases (estimación, riesgos y alcance) se verá cómo impactan en el esfuerzo y en las decisiones de alcance.
+Estos tres los tengo en cuenta desde el principio, no como algo que se agrega al final. En la estimación, riesgos y alcance se ve cómo impactan en el esfuerzo y en qué decidimos incluir o no.

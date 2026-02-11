@@ -1,59 +1,54 @@
 # 05 – Definición del Alcance
 
-Este documento define qué está dentro y qué queda fuera del proyecto SGAB en su versión inicial, las suposiciones que se asumen y un ejemplo de cómo un cambio de alcance (scope creep) impacta el proyecto.
+Acá defino qué entra y qué no en esta primera versión de SGAB, qué estoy asumiendo y un ejemplo de cómo un pedido nuevo (scope creep) puede afectar el proyecto.
 
 ---
 
 ## Funcionalidades incluidas
 
-- **Autenticación:** inicio de sesión con usuario y contraseña; sesión por rol (administrador, docente, alumno).
-- **Gestión de usuarios:** el administrador puede dar de alta, editar y deshabilitar usuarios y asignar roles.
-- **Gestión de alumnos:** alta, edición, baja y listado de alumnos con datos básicos (nombre, identificación, contacto, etc., según lo acordado).
-- **Gestión de materias:** alta, edición, baja y listado de materias; asignación de docente(s) a cada materia; consideración de periodos o ciclos académicos básicos.
-- **Calificaciones:** el docente puede registrar y editar calificaciones solo para las materias que tiene asignadas; el alumno puede consultar sus propias calificaciones; el administrador puede consultar y, si se define así, editar en casos excepcionales.
-- **Consultas y listados:** vistas por alumno (sus materias y calificaciones), por materia (alumnos y calificaciones), y listados básicos para administración.
-- **Interfaz web:** pantallas coherentes por rol, menús según permisos, mensajes de error y validaciones básicas en formularios.
+- **Autenticación:** login con usuario y contraseña; la sesión depende del rol (administrador, docente, alumno).
+- **Gestión de usuarios:** el admin puede dar de alta, editar y deshabilitar usuarios y asignar roles.
+- **Gestión de alumnos:** alta, edición, baja y listado con datos básicos (nombre, identificación, contacto, etc., lo que se acuerde).
+- **Gestión de materias:** alta, edición, baja y listado; asignar docente(s) a cada materia; periodos o ciclos académicos básicos.
+- **Calificaciones:** el docente carga y edita calificaciones solo de sus materias; el alumno consulta las suyas; el admin puede consultar y, si se define, editar en casos excepcionales.
+- **Consultas y listados:** ver por alumno (sus materias y calificaciones), por materia (alumnos y notas), y listados básicos para administración.
+- **Interfaz web:** pantallas coherentes por rol, menús según permisos, mensajes de error entendibles y validaciones básicas.
 
-Todo lo anterior se considera dentro del alcance para la primera entrega funcional.
+Todo eso es lo que considero dentro del alcance para la primera versión que funcione.
 
 ---
 
 ## Funcionalidades excluidas
 
-- **Integración con LMS** (Moodle, Classroom, etc.): no se desarrolla en esta versión.
-- **Single Sign-On (SSO)** o login con redes sociales / institucional: solo usuario y contraseña gestionados en SGAB.
-- **App móvil nativa:** el sistema es web; si se accede desde móvil será vía navegador.
-- **Reportes avanzados o business intelligence:** solo listados y consultas básicas; no dashboards complejos ni exportación masiva a múltiples formatos en esta fase.
-- **Integración con nómina, contabilidad o sistemas de pagos:** fuera de alcance.
-- **Histórico completo de auditoría** (quién cambió cada calificación y cuándo): puede quedar como mejora futura; en la versión inicial no es obligatorio.
-- **Notificaciones por correo o push** automáticas: no incluidas en el alcance actual.
+- **Integración con LMS** (Moodle, Classroom, etc.): no va en esta versión.
+- **Single Sign-On (SSO)** o login con redes sociales: solo usuario y contraseña dentro de SGAB.
+- **App móvil nativa:** es web; si entran desde el celular es por el navegador.
+- **Reportes muy avanzados o business intelligence:** solo listados y consultas básicas; nada de dashboards complejos ni exportar a mil formatos por ahora.
+- **Integración con nómina, contabilidad o pagos:** fuera de alcance.
+- **Auditoría completa** (quién cambió cada calificación y cuándo): puede ser para después; en la v1 no lo tengo como obligatorio.
+- **Notificaciones por correo o push** automáticas: no las incluí en este alcance.
 
 ---
 
 ## Suposiciones
 
-- El alcance se cierra con lo descrito en “incluidas” y “excluidas”; cualquier petición nueva se trata como cambio de alcance.
-- La institución (o el responsable del proyecto) valida requisitos y prioridades antes de iniciar el desarrollo de cada módulo.
-- No se asumen cambios mayores de requisitos sin reestimación de tiempo y, si aplica, de recursos.
-- El sistema se considera “en alcance” cuando cumple los flujos descritos en la descripción del proyecto y en los atributos de calidad definidos (seguridad, usabilidad, confiabilidad).
+- Lo que está en “incluidas” y “excluidas” cierra el alcance; cualquier pedido nuevo es cambio de alcance.
+- La institución (o quien lleve el proyecto) valida requisitos y prioridades antes de que arranque con cada módulo.
+- No asumo cambios grandes sin volver a estimar tiempo y, si toca, recursos.
+- Considero que estoy “en alcance” cuando se cumplen los flujos de la descripción del proyecto y los atributos de calidad (seguridad, usabilidad, confiabilidad).
 
 ---
 
 ## Ejemplo de cambio de alcance y su impacto (scope creep)
 
-**Situación:** En medio del desarrollo, la institución pide que *“los alumnos puedan subir justificantes (PDF) cuando falten a un examen, y que el docente los apruebe o rechace”*.
+**Situación:** En medio del desarrollo me piden que *“los alumnos puedan subir justificantes en PDF cuando falten a un examen, y que el docente los apruebe o rechace”*.
 
-**Análisis:**
+**Qué pasa si lo tomo así nomás:**
 
-- Es una **funcionalidad nueva**: gestión de documentos, flujo de aprobación, almacenamiento de archivos, permisos sobre “justificantes”. No estaba en las funcionalidades incluidas.
-- **Impacto estimado:**
-  - Nuevo modelo de datos y almacenamiento de archivos.
-  - Pantallas para alumno (subir) y docente (listar, aprobar/rechazar).
-  - Reglas de negocio: qué pasa con la calificación si se rechaza el justificante.
-  - Más pruebas y posible impacto en seguridad (tipos de archivo, tamaño, malware).
-- Si se acepta sin ajustar plazo o esfuerzo: **retraso** en la entrega de lo ya comprometido y **riesgo** de que sigan sumándose más peticiones (“y que envíe un correo cuando lo aprueben”, “y que el admin pueda ver todos los justificantes”, etc.).
+- Es **algo nuevo**: subida de archivos, flujo de aprobación, dónde guardar los PDFs, permisos. No estaba en lo que incluí.
+- **Impacto:** tendría que sumar modelo de datos para archivos, pantallas para que el alumno suba y el docente liste/apruebe/rechace, definir qué pasa con la calificación si rechazan el justificante, y más pruebas (tipo de archivo, tamaño, etc.). Si lo acepto sin ajustar plazo, me atraso con lo que ya prometí y es fácil que después pidan “y que mande un correo cuando lo aprueben”, “y que el admin vea todos los justificantes”, etc.
 
-**Forma de manejarlo:** Registrar la petición como **fuera de alcance de la versión actual**. Ofrecerla como **fase 2** o ítem de backlog, con una estimación aparte (horas, impacto en cronograma) y decisión explícita de la institución de ampliar plazo o recursos. Así se evita que el proyecto se descontrole por scope creep.
+**Cómo lo manejaría:** Anotar la petición como **fuera de alcance de esta versión**. Proponerla como **fase 2** o ítem de backlog, con una estimación aparte y que la institución decida si amplían plazo o recursos. Así no se desarma el proyecto por ir sumando cosas sobre la marcha.
 
 ---
 
@@ -72,4 +67,4 @@ Alcance acordado (v1)
                          → Reestimación y nueva decisión
 ```
 
-En resumen: el alcance de SGAB queda delimitado por este documento. Cualquier ampliación debe ser consciente, documentada y con impacto revisado en estimación y riesgos.
+En resumen: el alcance de SGAB queda acotado en este documento. Si en algún momento se quiere ampliar, tiene que ser una decisión consciente, documentada y viendo el impacto en tiempo y riesgos.

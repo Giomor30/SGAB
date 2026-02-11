@@ -2,17 +2,17 @@
 
 ## Suposiciones de la estimación
 
-- Se asume **un desarrollador** trabajando de forma individual (o un equipo pequeño que reparte módulos).
-- La estimación se hace en **horas-persona** para desarrollo, sin incluir reuniones institucionales ni gestión de infraestructura externa.
-- Se considera un sistema web **típico** (backend + frontend + base de datos), sin integraciones complejas ni requisitos de alta concurrencia en esta fase.
-- No se incluyen horas de despliegue en producción ni formación a usuarios en esta estimación inicial; pueden sumarse después.
-- Los tiempos suponen que ya existe un **entorno de desarrollo** configurado (IDE, repositorio, acceso a servidor o entorno local).
+- Estimo como si fuera **una sola persona** desarrollando (o un equipo chico que se reparte módulos).
+- Las horas son de **desarrollo**; no metí reuniones con la institución ni montar servidores externos.
+- Es un sistema web **normal**: backend, frontend y base de datos, sin integraciones raras ni miles de usuarios a la vez en esta fase.
+- Tampoco sumé horas de subir a producción ni de capacitar usuarios; eso se puede agregar después.
+- Asumo que ya tengo el **entorno listo** (IDE, repo, donde sea que vaya a correr).
 
 ---
 
 ## Descomposición funcional (módulos)
 
-El proyecto se divide en los siguientes bloques lógicos:
+Dividí el proyecto en estos bloques para poder estimar mejor:
 
 | Módulo | Descripción breve |
 |--------|--------------------|
@@ -37,13 +37,12 @@ El proyecto se divide en los siguientes bloques lógicos:
 | Interfaz y navegación | 16–24 | Layout, menús, mensajes, consistencia. |
 | **Total** | **108–144 h** | Aproximado para una primera versión funcional. |
 
-La suma da un rango de **108 a 144 horas-persona**. En una jornada de 6 horas útiles por día, equivale aproximadamente a **3–4 semanas** de trabajo concentrado para una persona.
+En total me da **108 a 144 horas**. Si trabajo unas 6 horas útiles por día, son más o menos **3 o 4 semanas** concentrado para una persona.
 
 ---
 
 ## Nivel de incertidumbre
 
-- **Media-alta.** Es una estimación inicial sin diseño técnico detallado. Los factores que más pueden variar el esfuerzo son: complejidad real de permisos por rol, cantidad de pantallas que pida la institución, y si se exigen reportes o exportaciones más elaborados.
-- Se recomienda revisar la estimación al tener definidos los flujos de pantalla (wireframes o listado de casos de uso) y al elegir la tecnología (framework, base de datos).
+Lo veo con **incertidumbre media-alta** porque es una estimación inicial, sin diseño técnico fino. Lo que más puede mover la aguja: qué tan enredados sean los permisos por rol, cuántas pantallas pidan en realidad y si se suman reportes o exportaciones más heavy.
 
-La tabla y los rangos anteriores son una base para planificar; no reemplazan una estimación refinada cuando el alcance esté cerrado.
+Cuando tenga los flujos de pantalla más claros (o un listado de casos de uso) y defina la tecnología (framework, base de datos), tendría sentido revisar otra vez las horas. La tabla es una base para planificar, no la verdad absoluta.

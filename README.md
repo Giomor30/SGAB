@@ -6,15 +6,15 @@
 
 ## Integrantes del equipo
 
-- [Tu nombre aquí]
+- Giovanni jeje
 
 ## Descripción breve
 
-Sistema web para administrar alumnos, materias, calificaciones y usuarios en un contexto académico. Permite el registro, consulta y seguimiento de la información académica de forma centralizada.
+Es un sistema web para administrar alumnos, materias, calificaciones y usuarios. La idea es tener todo lo académico en un solo lugar: registro, consultas y seguimiento sin andar con hojas o varios programas.
 
 ## Objetivo del repositorio
 
-Este repositorio contiene la **planeación inicial** del proyecto SGAB (Bloque 1 – Ingeniería de Software). Incluye la descripción del proyecto, criterios de calidad, estimación de esfuerzo, análisis de riesgos y definición de alcance. **No incluye código**: se enfoca en documentación y decisiones de ingeniería previas al desarrollo.
+Acá está la **planeación inicial** del SGAB para el Bloque 1 de Ingeniería de Software. Incluyo la descripción del proyecto, qué entiendo por calidad, la estimación de esfuerzo, riesgos y alcance. **No hay código** en este repo, solo la parte de pensar y documentar antes de programar.
 
 ---
 

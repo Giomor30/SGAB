@@ -2,14 +2,14 @@
 
 ## Objetivo del sistema
 
-El **Sistema de Gestión Académica Básico (SGAB)** tiene como objetivo centralizar y simplificar la administración académica en un centro educativo. El sistema debe permitir:
+Con **SGAB** lo que busco es centralizar la parte académica de un centro educativo en un solo sistema. Que se pueda:
 
-- Gestionar el registro y datos de **alumnos**.
+- Llevar el registro y los datos de **alumnos**.
 - Administrar **materias** (asignaturas, planes de estudio).
-- Registrar y consultar **calificaciones** por alumno y materia.
-- Gestionar **usuarios** del sistema (roles, acceso).
+- Cargar y consultar **calificaciones** por alumno y materia.
+- Gestionar **usuarios** y quién puede hacer qué (roles y acceso).
 
-Con ello se busca reducir trabajo manual, evitar inconsistencias y dar visibilidad tanto a docentes como a administración sobre el estado académico.
+Así se reduce el trabajo a mano, se evitan inconsistencias y tanto docentes como administración pueden ver el estado académico sin andar buscando en varios lados.
 
 ## Usuarios principales
 
@@ -21,27 +21,27 @@ Con ello se busca reducir trabajo manual, evitar inconsistencias y dar visibilid
 
 ## Problema que resuelve
 
-En muchos centros educativos la información académica se maneja en hojas de cálculo, documentos o sistemas dispersos. Esto genera:
+En muchos lugares la información académica está en hojas de cálculo, Word o en varios sistemas. Eso trae:
 
-- **Duplicación y errores**: datos repetidos o contradictorios.
-- **Falta de trazabilidad**: no queda claro quién modificó qué y cuándo.
-- **Tiempo perdido**: búsquedas manuales y reportes hechos a mano.
+- **Duplicación y errores**: los mismos datos en varios lados o que no coinciden.
+- **Que no se sabe quién cambió qué**: no hay trazabilidad.
+- **Pérdida de tiempo**: buscar en varios archivos y armar reportes a mano.
 
-SGAB unifica alumnos, materias, calificaciones y usuarios en un solo sistema web, con roles definidos, para que cada actor acceda solo a lo que necesita y la información sea consistente y auditable.
+SGAB junta todo en un solo sistema web, con roles claros, para que cada quien vea y haga solo lo que le corresponde y la información sea consistente.
 
 ## Suposiciones iniciales
 
-- El sistema se usará en un **único centro educativo** (una institución o sede).
-- Los usuarios se autenticarán con **usuario y contraseña**; no se contempla (en esta fase) SSO ni integración con redes sociales.
-- Las **calificaciones** son numéricas o equivalentes (escala definida por la institución); se asume que el periodo de evaluación (trimestres, semestres) está predefinido.
-- No se requiere integración con sistemas de nómina, contabilidad ni plataformas de aprendizaje (LMS) en esta versión inicial.
-- Se asume un **entorno web** accesible desde navegador en red interna o internet, según despliegue.
+- Lo pensé para **un solo centro** (una institución o sede), no para muchas a la vez.
+- El login es **usuario y contraseña**; por ahora no contemplo SSO ni login con redes sociales.
+- Las **calificaciones** son numéricas (o una escala que defina la institución) y los periodos (trimestres, semestres) ya están definidos.
+- En esta versión no integro con nómina, contabilidad ni con Moodle u otras plataformas (LMS).
+- Es **web**: se usa desde el navegador, en red interna o internet según donde se suba.
 
 ---
 
 ## Diagrama de contexto
 
-El siguiente esquema muestra al **sistema SGAB** como una caja central y a los actores externos que interactúan con él.
+Acá puse el sistema SGAB en el centro y a los que interactúan con él alrededor.
 
 ```
                     +------------------+
@@ -62,8 +62,8 @@ El siguiente esquema muestra al **sistema SGAB** como una caja central y a los a
     [ Solo lectura ]   [ Base de datos ]   [ Por materia ]
 ```
 
-- **Administrador**: configura el sistema, da de alta alumnos, materias y usuarios.
-- **Docente**: ve alumnos y carga/edita calificaciones de las materias que imparte.
-- **Alumno**: solo consulta sus propias calificaciones y datos académicos.
+- **Administrador**: configura todo, da de alta alumnos, materias y usuarios.
+- **Docente**: ve alumnos y carga o edita calificaciones solo de sus materias.
+- **Alumno**: solo consulta sus propias calificaciones y datos.
 
-Opcionalmente se puede añadir una imagen del diagrama en `diagrams/contexto.png` (por ejemplo generada con Draw.io) haciendo referencia a ella desde este documento.
+Si más adelante hago el diagrama en Draw.io u otra herramienta, lo puedo subir en `diagrams/contexto.png` y referenciarlo acá.
